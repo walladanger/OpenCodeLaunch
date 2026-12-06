@@ -1,0 +1,13 @@
+{
+  "name": "warwick-local-marketplace",
+  "owner": {
+    "name": "Warwick"
+  },
+  "plugins": [
+    {
+      "name": "local-ai-stack",
+      "source": ".",
+      "description": "Skill + MCP server for running local models (Ollama, llama.cpp, LM Studio) from Claude."
+    }
+  ]
+}

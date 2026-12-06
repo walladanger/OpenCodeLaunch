@@ -1,0 +1,19 @@
+{
+  "name": "local-ai-stack",
+  "version": "1.0.0",
+  "description": "Local AI toolkit: a skill for running local models (Ollama, llama.cpp, LM Studio) plus the local-model-mcp server that exposes them as MCP tools.",
+  "author": {
+    "name": "Warwick"
+  },
+  "skills": [
+    "./skills/local-models"
+  ],
+  "mcpServers": {
+    "local-model-mcp": {
+      "command": "C:\\Python314\\python.exe",
+      "args": [
+        "C:\\Tools\\OpenCodeLaunch\\local-model-mcp\\server.py"
+      ]
+    }
+  }
+}

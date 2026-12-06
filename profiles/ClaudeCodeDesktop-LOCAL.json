@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "assignments": {
+    "ollama/qwen3.8:27b": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261201"
+    },
+    "ollama/qwen3.8:27b-q8_0": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261202"
+    },
+    "ollama/qwen3:8b-q8_0": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261203"
+    },
+    "ollama/flint:40b-a2b-q4_1": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261204"
+    },
+    "lm-studio/granite-4.0-h-tiny": {
+      "family": "haiku",
+      "alias": "claude-opus-4-8-20261205"
+    },
+    "lm-studio/flint": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261206"
+    },
+    "lm-studio/bonsai-27b": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261207"
+    },
+    "deepseek/deepseek-v4-pro": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261208"
+    },
+    "deepseek/deepseek-flash": {
+      "family": "opus",
+      "alias": "claude-opus-4-8-20261209"
+    }
+  },
+  "defaults": {
+    "opus": "ollama/qwen3.8:27b",
+    "fable": null,
+    "sonnet": null,
+    "haiku": "lm-studio/granite-4.0-h-tiny"
+  }
+}

@@ -1,0 +1,56 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+
+// Tiny launcher shim: runs the matching PowerShell script with its own icon,
+// so Windows shows the right icon in Explorer, the taskbar and Alt-Tab.
+static class Program
+{
+    const string Script = @"__SCRIPT__";
+    const bool   Hidden = __HIDDEN__;
+
+    static int Main(string[] args)
+    {
+        try
+        {
+            string win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            string ps  = Path.Combine(win, @"System32\WindowsPowerShell\v1.0\powershell.exe");
+
+            var sb = new StringBuilder();
+            sb.Append("-NoProfile -ExecutionPolicy Bypass -File \"").Append(Script).Append('"');
+            foreach (var a in args)
+                sb.Append(" \"").Append(a.Replace("\"", "`\"")).Append('"');
+
+            var psi = new ProcessStartInfo(ps);
+            psi.Arguments = sb.ToString();
+            psi.WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+            if (Hidden)
+            {
+                psi.UseShellExecute = false;
+                psi.CreateNoWindow  = true;
+                psi.WindowStyle     = ProcessWindowStyle.Hidden;
+            }
+            else
+            {
+                psi.UseShellExecute = true;
+                psi.WindowStyle     = ProcessWindowStyle.Normal;
+            }
+
+            Process.Start(psi);
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                Directory.CreateDirectory(@"C:\Tools\OpenCodeLaunch\logs");
+                File.AppendAllText(@"C:\Tools\OpenCodeLaunch\logs\launcher-errors.log",
+                    DateTime.Now.ToString("s") + "  " + Script + Environment.NewLine + ex + Environment.NewLine);
+            }
+            catch { }
+            return 1;
+        }
+    }
+}

@@ -1,0 +1,8 @@
+﻿bin/
+logs/
+src/_build/
+_uninstalled-old-version/
+*.log
+*.bak*
+claude-desktop-profile-*.json
+__pycache__/
